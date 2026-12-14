@@ -26,7 +26,7 @@ body { background: #008080; font-family: Arial, Helvetica, sans-serif; color: #0
 .btn:active { border-color: #000 #fff #fff #000; box-shadow: inset 1px 1px #808080; }
 .foot { margin-top: 14px; border-top: 2px solid #fff; padding: 12px 10px 4px; text-align: center; font-size: 13px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
 .foot .btn { width: auto; padding: 6px 14px; }
-dialog { padding: 3px; background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; max-width: 980px; width: 94vw; margin: auto; box-shadow: 5px 5px 0 rgba(0,0,0,.5); }
+dialog { padding: 3px; background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; max-width: 680px; width: 92vw; margin: auto; box-shadow: 5px 5px 0 rgba(0,0,0,.5); }
 dialog::backdrop { background: rgba(0,0,0,.45); }
 .dbody { background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; margin: 3px 0; padding: 16px; font-size: 15px; line-height: 1.5; max-height: 68vh; overflow: auto; }
 .dfoot { padding: 8px; text-align: right; }
@@ -36,12 +36,6 @@ table { border-collapse: collapse; width: 100%; }
 td { padding: 7px 8px; border-bottom: 1px solid #c0c0c0; vertical-align: top; font-size: 14px; }
 td:first-child { font-weight: 700; width: 34%; }
 .dbody a { color: #0000cc; }
-.code-section { margin: 14px 0 20px; }
-.code-section h3 { margin-bottom: 7px; color: #000080; }
-.code-section p { margin: 7px 0 10px; }
-.code-shot { display: block; width: 100%; height: auto; border: 1px solid #777; margin: 9px 0; }
-.code-block { white-space: pre; overflow-x: auto; background: #171717; color: #e8e8e8; padding: 12px; font: 12px/1.55 Consolas, "Courier New", monospace; border: 1px solid #555; }
-.code-note { background: #eef3ff; border-left: 4px solid #000080; padding: 9px 11px; margin: 10px 0; }
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .head h1 { font-size: 1.5rem; } }
 </style>
 </head>
@@ -71,52 +65,6 @@ td:first-child { font-weight: 700; width: 34%; }
   <div class="dfoot"><button class="btn" data-close>OK</button></div>
 </dialog>
 
-<dialog id="dlg-kode-python">
-  <div class="bar"><span>Dokumentasi_Kode_Python.exe</span><span class="btns"><button class="tb" data-close>X</button></span></div>
-  <div class="dbody">
-    <h2>Dokumentasi Kode Python Proyek</h2>
-    <p>Bagian ini memperlihatkan cuplikan kode Python yang digunakan dalam proyek simulasi medan magnet Bumi. Kode utama berada pada berkas <b>main.py</b>.</p>
-
-    <section class="code-section">
-      <h3>1. Perhitungan Medan Magnet</h3>
-      <p>Fungsi <code>calculate_field()</code> menghitung komponen medan magnet horizontal dan vertikal berdasarkan lintang serta ketinggian. Selanjutnya program memperoleh besar medan total dan sudut inklinasi.</p>
-      <pre class="code-block">def calculate_field(latitude, altitude):
-    lat_rad = math.radians(latitude)
-    distance = EARTH_RADIUS + altitude
-    factor = (EARTH_RADIUS / distance) ** 3
-    horizontal = EQUATOR_FIELD * factor * math.cos(lat_rad)
-    vertical = 2 * EQUATOR_FIELD * factor * math.sin(lat_rad)
-    total = math.sqrt(horizontal ** 2 + vertical ** 2)
-    inclination = math.degrees(math.atan2(vertical, horizontal))
-    return horizontal, vertical, total, inclination</pre>
-      <p>Model dipol miring juga menggunakan koefisien Gauss IGRF-13 untuk memperoleh komponen medan X, Y, Z, medan horizontal, medan total, inklinasi, dan deklinasi.</p>
-      <img class="code-shot" src="code-magnetic-calculation.webp" alt="Tangkapan layar kode Python perhitungan medan magnet dan model dipol miring">
-      <div class="code-note"><b>Inti fungsi:</b> kode ini menjadi bagian perhitungan fisika yang mengubah masukan lokasi menjadi nilai medan magnet yang dapat ditampilkan oleh aplikasi.</div>
-    </section>
-
-    <section class="code-section">
-      <h3>2. Data Garis Pantai Benua</h3>
-      <p>Variabel <code>CONTINENTS</code> menyimpan kumpulan koordinat geografis (bujur, lintang) untuk membentuk garis tepi wilayah daratan pada visualisasi peta/globe. Data mencakup beberapa wilayah Indonesia serta benua dan kawasan lain.</p>
-      <pre class="code-block">CONTINENTS = {
-    "Indonesia_Sumatra_Java": [
-        (95.3, 5.5), (99.0, 3.5), (104.5, -1.0),
-        (106.0, -5.9), (106.8, -6.2), (110.4, -6.9),
-        # ... koordinat berikutnya ...
-    ],
-    "Australia": [
-        (114.0, -22.0), (122.0, -18.0), (131.0, -12.0),
-        # ... koordinat berikutnya ...
-    ],
-    # Wilayah lain: Eurasia, Afrika, Amerika Utara, dll.
-}</pre>
-      <img class="code-shot" src="code-coastline-data.webp" alt="Tangkapan layar data koordinat garis pantai dalam kode Python">
-      <div class="code-note"><b>Inti data:</b> pasangan angka menyatakan bujur dan lintang. Kumpulan koordinat ini digunakan sebagai data geografis untuk menggambar bentuk daratan pada tampilan visualisasi.</div>
-    </section>
-    <p><b>Catatan:</b> gambar di atas merupakan dokumentasi tampilan kode dari Visual Studio Code yang diberikan untuk proyek ini. Cuplikan teks di halaman ini merangkum bagian terkait dari berkas <code>main.py</code> di dalam paket proyek.</p>
-  </div>
-  <div class="dfoot"><button class="btn" data-close>OK</button></div>
-</dialog>
-
 <dialog id="dlg-tentang">
   <div class="bar"><span>Tentang.exe</span><span class="btns"><button class="tb" data-close>X</button></span></div>
   <div class="dbody"><table>
@@ -135,6 +83,30 @@ td:first-child { font-weight: 700; width: 34%; }
   <div class="dfoot"><button class="btn" data-close>OK</button></div>
 </dialog>
 
+
+<dialog id="dlg-dokumentasi">
+  <div class="bar"><span>Dokumentasi_Python.exe</span><span class="btns"><button class="tb" data-close>X</button></span></div>
+  <div class="dbody">
+    <h2 style="margin-bottom:8px">Dokumentasi Kode Python Proyek</h2>
+    <p>Bagian ini mendokumentasikan kode Python yang digunakan dalam proyek simulasi medan magnet Bumi. Kode memuat perhitungan medan magnet menggunakan pendekatan model dipol sederhana serta data koordinat garis pantai benua untuk mendukung visualisasi geografis.</p>
+
+    <h3 style="margin-top:16px">1. Perhitungan Medan Magnet</h3>
+    <p>Fungsi <code>calculate_field(latitude, altitude)</code> menghitung komponen horizontal dan vertikal medan magnet berdasarkan lintang dan ketinggian. Selanjutnya, program menghitung besar medan total serta sudut inklinasi. Kode lain pada bagian model dipol menggunakan parameter dan koefisien Gauss untuk memperoleh komponen medan dalam koordinat yang diperlukan.</p>
+    <figure style="margin:12px 0 18px">
+      <img src="dokumentasi-python/perhitungan-medan-magnet.webp" alt="Screenshot kode Python untuk perhitungan medan magnet" style="display:block;width:100%;height:auto;border:1px solid #888">
+      <figcaption style="font-size:13px;margin-top:6px">Gambar 1. Potongan kode Python untuk perhitungan medan magnet dan parameter model dipol.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:16px">2. Data Garis Pantai Benua</h3>
+    <p>Variabel <code>CONTINENTS</code> menyimpan kumpulan pasangan koordinat lintang dan bujur yang membentuk garis pantai atau batas daratan beberapa wilayah benua. Data koordinat ini digunakan sebagai dasar untuk menggambarkan bentuk daratan pada visualisasi peta/globe di aplikasi.</p>
+    <figure style="margin:12px 0 8px">
+      <img src="dokumentasi-python/data-garis-pantai-benua.webp" alt="Screenshot data koordinat garis pantai benua dalam kode Python" style="display:block;width:100%;height:auto;border:1px solid #888">
+      <figcaption style="font-size:13px;margin-top:6px">Gambar 2. Variabel CONTINENTS yang berisi data koordinat garis pantai benua.</figcaption>
+    </figure>
+  </div>
+  <div class="dfoot"><button class="btn" data-close>OK</button></div>
+</dialog>
+
 <script>
 // ====== ISI DI SINI ======
 const APP_URL = "https://GANTI-DENGAN-LINK-APLIKASI";          // alamat aplikasi Flask yang sedang berjalan
@@ -146,7 +118,7 @@ const CARDS = [
   { f: "Flowchart.exe", tag: "Algoritma", t: "Diagram Alir Program", d: "Alur perhitungan medan dari input lokasi sampai hasil ditampilkan dan disimpan.", b: "Lihat Flowchart →", href: "flowchart.jpg" },
   { f: "Teori_Dipol.exe", tag: "Teori", t: "Rumus Model Dipol", d: "Persamaan komponen horizontal, vertikal, total, dan inklinasi, serta kaitannya dengan IGRF.", b: "Lihat Rumus →", dlg: "dlg-teori" },
   { f: "Source_Code.exe", tag: "GitHub", t: "Kode Program", d: "Python (Flask, NumPy) untuk perhitungan dan JavaScript (Three.js, Chart.js) untuk visualisasi.", b: "Buka Repositori →", href: REPO },
-  { f: "Dokumentasi_Python.exe", tag: "Dokumentasi", t: "Dokumentasi Kode Python", d: "Penjelasan kode perhitungan medan magnet Bumi serta data koordinat garis pantai benua yang digunakan dalam visualisasi.", b: "Lihat Dokumentasi →", dlg: "dlg-kode-python" },
+  { f: "Dokumentasi_Python.exe", tag: "Dokumentasi", t: "Dokumentasi Kode Python", d: "Penjelasan kode perhitungan medan magnet Bumi dan data koordinat garis pantai benua yang digunakan dalam visualisasi.", b: "Lihat Dokumentasi →", dlg: "dlg-dokumentasi" },
   { f: "Tentang.exe", tag: "Proyek", t: "Tentang Proyek", d: "Proyek Algoritma dan Pemrograman, Fisika. Kode B04, tingkat ★★★.", b: "Lihat Detail →", dlg: "dlg-tentang" },
 ];
 const $ = id => document.getElementById(id);
